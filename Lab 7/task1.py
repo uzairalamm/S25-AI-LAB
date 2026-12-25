@@ -37,10 +37,8 @@ categoryResponse = {
     "library": "Get your books from the Book Issue Desk."
 }
 
-
 def cleanQuery(query):
     return re.findall(r"\w+", query.lower())
-
 
 def classifyQuery(tokens):
     bestCategory = "unknown"
@@ -57,7 +55,6 @@ def classifyQuery(tokens):
             bestCategory = category
 
     return bestCategory
-
 
 def bfs(start, goal):
     queue = [(start, [start])]
@@ -76,7 +73,6 @@ def bfs(start, goal):
 
     return None
 
-
 def makeRouteText(route):
     routeText = ""
     for place in route:
@@ -85,7 +81,6 @@ def makeRouteText(route):
         else:
             routeText = routeText + " -> " + place
     return routeText
-
 
 def answerQuery(query):
     tokens = cleanQuery(query)
@@ -107,7 +102,6 @@ def answerQuery(query):
     print("Route:", makeRouteText(route))
     print("Assistant:", categoryResponse[category])
 
-
 def runHelpdesk():
     print("Campus Helpdesk Assistant. Type quit to stop.")
 
@@ -120,6 +114,5 @@ def runHelpdesk():
 
         answerQuery(query)
         print()
-
 
 runHelpdesk()
