@@ -1,40 +1,40 @@
 import re
 supportGraph = {
-    "Helpdesk": ["IT Support", "Accounts Office", "Academic Office", "Library"],
-    "IT Support": ["Password Reset Desk", "WiFi Desk"],
-    "Accounts Office": ["Fee Counter"],
-    "Academic Office": ["Exam Section"],
-    "Exam Section": ["Result Desk"],
-    "Library": ["Book Issue Desk"],
-    "Password Reset Desk": [],
-    "WiFi Desk": [],
-    "Fee Counter": [],
-    "Result Desk": [],
-    "Book Issue Desk": []
+    "Helpdesk": ["Admissions Office", "Student Affairs", "Transport Office", "Sports Complex"],
+    "Admissions Office": ["Admission Counter", "Scholarship Desk"],
+    "Student Affairs": ["Hostel Office"],
+    "Transport Office": ["Bus Pass Counter"],
+    "Sports Complex": ["Sports Office"],
+    "Sports Office": ["Team Registration Desk"],
+    "Admission Counter": [],
+    "Scholarship Desk": [],
+    "Hostel Office": [],
+    "Bus Pass Counter": [],
+    "Team Registration Desk": []
 }
 
 categoryKeywords = {
-    "password": ["password", "login", "forgot"],
-    "wifi": ["wifi", "wi", "fi", "internet"],
-    "fees": ["fee", "fees", "pay", "challan"],
-    "result": ["result", "results", "marks", "grade"],
-    "library": ["library", "book", "books"]
+    "admission": ["admission", "admissions", "apply", "merit"],
+    "scholarship": ["scholarship", "scholarships", "financial", "aid"],
+    "hostel": ["hostel", "room", "accommodation"],
+    "transport": ["bus", "transport", "pass", "pickup"],
+    "sports": ["sports", "cricket", "football", "team", "trials"]
 }
 
 categoryService = {
-    "password": "Password Reset Desk",
-    "wifi": "WiFi Desk",
-    "fees": "Fee Counter",
-    "result": "Result Desk",
-    "library": "Book Issue Desk"
+    "admission": "Admission Counter",
+    "scholarship": "Scholarship Desk",
+    "hostel": "Hostel Office",
+    "transport": "Bus Pass Counter",
+    "sports": "Team Registration Desk"
 }
 
 categoryResponse = {
-    "password": "Reset your password at the Password Reset Desk.",
-    "wifi": "Visit the WiFi Desk to fix your internet problem.",
-    "fees": "Pay or check your fee at the Fee Counter.",
-    "result": "Ask the Result Desk about your results.",
-    "library": "Get your books from the Book Issue Desk."
+    "admission": "Visit the Admission Counter to apply or check your merit list.",
+    "scholarship": "Ask the Scholarship Desk about forms and last dates.",
+    "hostel": "Go to the Hostel Office to book a room.",
+    "transport": "Get your bus pass from the Bus Pass Counter.",
+    "sports": "Join a team at the Team Registration Desk."
 }
 
 def cleanQuery(query):
@@ -93,7 +93,7 @@ def answerQuery(query):
     print("Category:", category)
 
     if category == "unknown":
-        print("Assistant: Sorry, I did not understand. Try password, fee, wifi, result or library.")
+        print("Assistant: Sorry, I did not understand. Try admission, hostel, bus, scholarship or sports.")
         return
 
     service = categoryService[category]
